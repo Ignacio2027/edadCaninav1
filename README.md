@@ -33,16 +33,17 @@ Antes de arreglar nada, comprueba qué falla. Prueba estas entradas y anota qué
 
 | Entrada | ¿Qué ocurre? |
 |---|---|
-| *(campo vacío)* | |
-| `abc` | |
-| `3.5` | |
-| `0` | |
-| `-4` | |
-| `99999999999` | |
-| `400000000` | |
+| *(campo vacío)* | Se cierra|
+| `abc` |Se cierra |
+| `3.5` |Se cierra |
+| `0` |Sale 0 años, que no tiene sentido |
+| `-4` | Sale -28 años, que es imposible|
+| `99999999999` |Se cierra |
+| `400000000` |No se cierra, pero sale -1494967296 años |
 
 > 💡 Cuando la app se cierre, abre el **Logcat** y busca la excepción. ¿Qué método la lanza? ¿Por qué el último caso no cierra la app pero da un resultado absurdo?
-
+Sale `NumberFormatException`. Lo provoca `Integer.parseInt()`, que intenta convertir lo escrito en un número entero y no puede.
+Al multiplicarlo por 7 sale un número demasiado grande para guardarlo. La app no se cierra, pero el resultado se estropea y aparece en negativo
 ## Paso 2 · Crea la rama de trabajo
 
 ```bash
@@ -72,7 +73,7 @@ En `res/values/strings.xml` añade tres textos nuevos:
 ```
 
 > ❓ ¿Qué significan `%1$d` y `%2$d`? ¿En qué orden se rellenan?
-
+Son huecos donde se meten números. En el primero va la edad mínima (1) y en el segundo la máxima (30).
 ## Paso 5 · Restringe la entrada desde el layout
 
 En el `EditText` (`@+id/age_input`) añade:
@@ -122,7 +123,7 @@ resultText = findViewById(R.id.result_text);
 ```
 
 > ❓ ¿Qué pasaría si dejaras `EditText ageEdit = findViewById(...)` dentro de `onCreate()`?
-
+Se crearía otra casilla con el mismo nombre que solo sirve ahí dentro. La de fuera se quedaría vacía y la app se cerraría al pulsar el botón.
 ## Paso 8 · Saca la lógica del botón a un método
 
 El `setOnClickListener` debe quedar así de corto:
@@ -157,7 +158,7 @@ Implementa el método siguiendo este orden. En cuanto algo falle, llama a `mostr
 5. **Todo correcto**: quita el error del campo (`setError(null)`), calcula `age * FACTOR_CANINO` y muestra el resultado con `tu_edad_format`.
 
 > ❓ ¿Por qué limitar la edad a 30 evita también el desbordamiento que viste en el Paso 1?
-
+Porque lo máximo que se calcula es 30 x 7 = 210, que es un número muy pequeño.
 ## Paso 11 · Vuelve a probar
 
 Comprueba que **la app nunca se cierra**:
@@ -171,7 +172,7 @@ Comprueba que **la app nunca se cierra**:
 | `30` | "Si tu perro fuera humano tendría 210 años" |
 
 > 💡 Con el teclado numérico no puedes escribir `abc` ni `-4`. ¿Cómo comprobarías que el `try/catch` funciona? (Pista: quita `inputType` un momento.)
-
+Quité un momento `inputType` para poder escribir letras. Escribí `ab`, salió "Introduce un número entero válido" y la app no se cerró. Después lo volví a poner.
 ## Paso 12 · Guarda y sube tu trabajo
 
 ```bash
@@ -186,8 +187,8 @@ Comprueba en GitHub que tu fork tiene ahora dos ramas: `main` y `v2-validacion`.
 
 ## ✅ Lista de comprobación
 
-- [ ] La app no se cierra con ninguna entrada.
-- [ ] Todos los textos están en `strings.xml` (ningún aviso *Hardcoded string*).
-- [ ] No quedan números mágicos en `MainActivity`.
-- [ ] `onCreate()` solo prepara la pantalla; la lógica está en `calcularEdad()`.
-- [ ] El trabajo está en la rama `v2-validacion`, no en `main`.
+- [x] La app no se cierra con ninguna entrada.
+- [x] Todos los textos están en `strings.xml` (ningún aviso *Hardcoded string*).
+- [x] No quedan números mágicos en `MainActivity`.
+- [x] `onCreate()` solo prepara la pantalla; la lógica está en `calcularEdad()`.
+- [x] El trabajo está en la rama `v2-validacion`, no en `main`.
