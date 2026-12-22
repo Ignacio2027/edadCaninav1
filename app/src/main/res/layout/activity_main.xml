@@ -2,6 +2,16 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Aquí se declara con qué datos trabaja la pantalla. -->
+    <data>
+        <import type="android.view.View" />
+        <import type="es.davante.edadcanina.modelo.Validacion" />
+
+        <variable
+            name="modelo"
+            type="es.davante.edadcanina.modelo.EdadCaninaModelo" />
+    </data>
+
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/main"
         android:layout_width="match_parent"
@@ -35,6 +45,8 @@
             android:textSize="16sp"
             android:gravity="center" />
 
+        <!-- @={...} va en los dos sentidos: lo que escribes llega al modelo
+             y lo que cambie el modelo se escribe aquí. -->
         <EditText
             android:id="@+id/age_input"
             android:layout_width="match_parent"
@@ -45,15 +57,20 @@
             android:inputType="number"
             android:maxLength="2"
             android:gravity="center"
-            android:importantForAutofill="no" />
+            android:importantForAutofill="no"
+            android:text="@={modelo.edadTexto}" />
 
+        <!-- @{...} va en un solo sentido: del modelo a la pantalla.
+             INVISIBLE (y no GONE) para que el botón no salte de sitio. -->
         <TextView
             android:id="@+id/result_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
             android:gravity="center"
-            android:layout_marginTop="20dp" />
+            android:layout_marginTop="20dp"
+            android:text="@{@string/tu_edad_format(modelo.edadHumana)}"
+            android:visibility="@{modelo.validacion == Validacion.OK ? View.VISIBLE : View.INVISIBLE}" />
 
         <Button
             android:id="@+id/btn_calc"

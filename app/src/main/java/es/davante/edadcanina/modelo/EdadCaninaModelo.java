@@ -1,10 +1,16 @@
 package es.davante.edadcanina.modelo;
 
+import androidx.databinding.BaseObservable;
+import androidx.databinding.Bindable;
+
+import es.davante.edadcanina.BR;
+
 /**
- * Guarda los datos de la app y sabe validar y calcular.
- * No importa nada de android.* ni contiene textos para el usuario.
+ * Guarda los datos de la app, sabe validar y calcular, y avisa a la vista
+ * cuando algo cambia. Hereda de BaseObservable, que es quien sabe avisar.
+ * No importa nada de android.* (solo androidx.databinding) ni contiene textos.
  */
-public class EdadCaninaModelo {
+public class EdadCaninaModelo extends BaseObservable {
 
     // Las reglas viven aquí: si cambian, solo se toca este fichero.
     public static final int FACTOR_CANINO = 7;
@@ -15,16 +21,11 @@ public class EdadCaninaModelo {
     private int edadHumana = 0;
     private Validacion validacion = Validacion.SIN_CALCULAR;
 
+    // @Bindable crea un identificador en BR para que la vista pueda leer
+    // esta propiedad y enterarse cuando cambia.
+    @Bindable
     public String getEdadTexto() {
         return edadTexto;
-    }
-
-    public int getEdadHumana() {
-        return edadHumana;
-    }
-
-    public Validacion getValidacion() {
-        return validacion;
     }
 
     /**
@@ -34,13 +35,46 @@ public class EdadCaninaModelo {
     public void setEdadTexto(String nuevoTexto) {
         // Un null se trata como texto vacío para evitar fallos más adelante.
         String texto = (nuevoTexto == null) ? "" : nuevoTexto;
-        // Si no ha cambiado de verdad, no se toca nada ni se borra el resultado.
+        // Si no ha cambiado de verdad, no se avisa. Así se corta el bucle del
+        // enlace bidireccional: la vista escribe, el modelo avisa, la vista
+        // volvería a escribir... y aquí se para.
         if (edadTexto.equals(texto)) {
             return;
         }
         edadTexto = texto;
-        edadHumana = 0;
-        validacion = Validacion.SIN_CALCULAR;
+        notifyPropertyChanged(BR.edadTexto);
+
+        // El resultado anterior caduca.
+        setEdadHumana(0);
+        setValidacion(Validacion.SIN_CALCULAR);
+    }
+
+    @Bindable
+    public int getEdadHumana() {
+        return edadHumana;
+    }
+
+    // Privado: solo calcular() puede cambiar el resultado, así nadie
+    // puede dejar un resultado que no corresponda con el texto.
+    private void setEdadHumana(int nuevaEdad) {
+        if (edadHumana == nuevaEdad) {
+            return;
+        }
+        edadHumana = nuevaEdad;
+        notifyPropertyChanged(BR.edadHumana);
+    }
+
+    @Bindable
+    public Validacion getValidacion() {
+        return validacion;
+    }
+
+    private void setValidacion(Validacion nueva) {
+        if (validacion == nueva) {
+            return;
+        }
+        validacion = nueva;
+        notifyPropertyChanged(BR.validacion);
     }
 
     /**
@@ -70,8 +104,8 @@ public class EdadCaninaModelo {
 
     // Un único sitio donde se guarda el resultado, para no olvidar ningún campo.
     private Validacion resultado(Validacion nueva, int edadHumanaNueva) {
-        validacion = nueva;
-        edadHumana = edadHumanaNueva;
+        setEdadHumana(edadHumanaNueva);
+        setValidacion(nueva);
         return nueva;
     }
 }

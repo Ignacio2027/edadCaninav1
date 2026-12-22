@@ -23,23 +23,31 @@ public class MainActivity extends AppCompatActivity {
 
         modelo = new EdadCaninaModelo();
 
+        // Entrega el modelo a la vista: el método se llama como la <variable> del XML.
+        binding.setModelo(modelo);
+
         binding.btnCalc.setOnClickListener(view -> calcularEdad());
     }
 
-    // La Activity ya no decide nada: pasa el texto al modelo, le pide calcular
-    // y, según lo que conteste, pinta el resultado o el error.
+    // Ya no se lee el EditText ni se escribe el resultado: el enlace lo hace solo.
+    // Solo se pide al modelo que calcule. El error, de momento, se sigue
+    // pintando a mano (se cambiará en el paso 5).
     private void calcularEdad() {
-        modelo.setEdadTexto(binding.ageInput.getText().toString());
         Validacion resultado = modelo.calcular();
 
         switch (resultado) {
             case OK:
                 binding.ageInput.setError(null);
-                binding.resultText.setText(
-                        getString(R.string.tu_edad_format, modelo.getEdadHumana()));
                 break;
             case VACIO:
                 mostrarError(getString(R.string.error_vacio));
+                break;
+            case NO_NUMERO:
+                mostrarError(getString(R.string.error_no_numero));
+                break;
+            case FUERA_DE_RANGO:
+                mostrarError(getString(R.string.error_rango,
+                        EdadCaninaModelo.EDAD_MINIMA, EdadCaninaModelo.EDAD_MAXIMA));
                 break;
             default:
                 break;
@@ -49,6 +57,5 @@ public class MainActivity extends AppCompatActivity {
     private void mostrarError(String mensaje) {
         binding.ageInput.setError(mensaje);
         binding.ageInput.requestFocus();
-        binding.resultText.setText("");
     }
 }
