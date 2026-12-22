@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Aquí se declara con qué datos trabaja la pantalla. -->
@@ -46,7 +47,8 @@
             android:gravity="center" />
 
         <!-- @={...} va en los dos sentidos: lo que escribes llega al modelo
-             y lo que cambie el modelo se escribe aquí. -->
+             y lo que cambie el modelo se escribe aquí.
+             app:errorValidacion es el atributo propio que pinta el error. -->
         <EditText
             android:id="@+id/age_input"
             android:layout_width="match_parent"
@@ -58,7 +60,8 @@
             android:maxLength="2"
             android:gravity="center"
             android:importantForAutofill="no"
-            android:text="@={modelo.edadTexto}" />
+            android:text="@={modelo.edadTexto}"
+            app:errorValidacion="@{modelo.validacion}" />
 
         <!-- @{...} va en un solo sentido: del modelo a la pantalla.
              INVISIBLE (y no GONE) para que el botón no salte de sitio. -->
