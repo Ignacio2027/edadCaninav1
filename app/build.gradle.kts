@@ -8,8 +8,14 @@ android {
         version = release(37)
     }
 
+    // Permite que el layout se conecte con el código sin findViewById
+    buildFeatures {
+        dataBinding = true
+    }
+
     defaultConfig {
-        applicationId = "es.davante.edadcanina"
+        // Distinto al de la v2 para que las dos apps convivan en el móvil
+        applicationId = "es.davante.edadcanina.mvc"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
