@@ -6,6 +6,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.databinding.DataBindingUtil;
 
+import es.davante.edadcanina.controlador.EdadCaninaControlador;
 import es.davante.edadcanina.databinding.ActivityMainBinding;
 import es.davante.edadcanina.modelo.EdadCaninaModelo;
 
@@ -20,13 +21,12 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding = DataBindingUtil.setContentView(this, R.layout.activity_main);
 
+        // La Activity solo crea las piezas y las conecta.
         modelo = new EdadCaninaModelo();
+        EdadCaninaControlador controlador = new EdadCaninaControlador(modelo);
 
-        // Entrega el modelo a la vista: el método se llama como la <variable> del XML.
+        // Los métodos se llaman como las <variable> del XML.
         binding.setModelo(modelo);
-
-        // Solo se pide al modelo que calcule. El resultado y el error los pinta
-        // la vista sola, porque están enlazados al modelo en el XML.
-        binding.btnCalc.setOnClickListener(view -> modelo.calcular());
+        binding.setControlador(controlador);
     }
 }

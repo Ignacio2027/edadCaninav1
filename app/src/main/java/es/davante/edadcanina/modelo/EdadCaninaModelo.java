@@ -54,7 +54,7 @@ public class EdadCaninaModelo extends BaseObservable {
         return edadHumana;
     }
 
-    // Privado: solo calcular() puede cambiar el resultado, así nadie
+    // Privado: solo el modelo puede cambiar el resultado, así nadie
     // puede dejar un resultado que no corresponda con el texto.
     private void setEdadHumana(int nuevaEdad) {
         if (edadHumana == nuevaEdad) {
@@ -100,6 +100,19 @@ public class EdadCaninaModelo extends BaseObservable {
         }
 
         return resultado(Validacion.OK, edad * FACTOR_CANINO);
+    }
+
+    /**
+     * Vuelve al estado inicial: sin texto, sin resultado y sin error.
+     * Es una regla del modelo (no del controlador), porque es el modelo
+     * quien sabe qué significa "estar limpio".
+     */
+    public void limpiar() {
+        setEdadTexto("");
+        // Si el texto ya estaba vacío, setEdadTexto no hace nada, pero puede
+        // quedar un error (VACIO) de un cálculo anterior: se borra aquí.
+        setEdadHumana(0);
+        setValidacion(Validacion.SIN_CALCULAR);
     }
 
     // Un único sitio donde se guarda el resultado, para no olvidar ningún campo.

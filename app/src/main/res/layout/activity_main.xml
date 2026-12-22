@@ -11,6 +11,10 @@
         <variable
             name="modelo"
             type="es.davante.edadcanina.modelo.EdadCaninaModelo" />
+
+        <variable
+            name="controlador"
+            type="es.davante.edadcanina.controlador.EdadCaninaControlador" />
     </data>
 
     <androidx.appcompat.widget.LinearLayoutCompat
@@ -64,7 +68,7 @@
             app:errorValidacion="@{modelo.validacion}" />
 
         <!-- @{...} va en un solo sentido: del modelo a la pantalla.
-             INVISIBLE (y no GONE) para que el botón no salte de sitio. -->
+             INVISIBLE (y no GONE) para que los botones no salten de sitio. -->
         <TextView
             android:id="@+id/result_text"
             android:layout_width="match_parent"
@@ -75,13 +79,35 @@
             android:text="@{@string/tu_edad_format(modelo.edadHumana)}"
             android:visibility="@{modelo.validacion == Validacion.OK ? View.VISIBLE : View.INVISIBLE}" />
 
-        <Button
-            android:id="@+id/btn_calc"
+        <!-- Los dos botones, uno al lado del otro. layout_weight="1" con
+             width 0dp hace que se repartan el ancho a partes iguales. -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="16dp"
-            android:text="@string/btn_calc"
-            android:textSize="22sp" />
+            android:orientation="horizontal">
+
+            <!-- El clic viaja del XML al controlador, sin pasar por la Activity. -->
+            <Button
+                android:id="@+id/btn_calc"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="@string/btn_calc"
+                android:textSize="22sp"
+                android:onClick="@{() -> controlador.calcular()}" />
+
+            <Button
+                android:id="@+id/btn_limpiar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="@string/btn_limpiar"
+                android:textSize="22sp"
+                android:onClick="@{() -> controlador.limpiar()}" />
+        </LinearLayout>
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 </layout>
