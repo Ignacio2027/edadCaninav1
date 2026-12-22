@@ -185,56 +185,6 @@ Comprueba en GitHub que tu fork tiene ahora dos ramas: `main` y `v2-validacion`.
 ---
 
 
----
-
-## EdadCaninaMVC
-
-### Qué reto he hecho y cómo lo he resuelto
-
-He hecho el reto **«Casos raros»**: ver qué hace la app con `05` y con `+5`.
-
-Decidí que **los dos son válidos y valen 5**, porque significan lo mismo que `5`. Java ya los entiende, así que no hizo falta cambiar el modelo. Lo que hice fue:
-
-- Añadir un comentario en el modelo que explica la decisión.
-- Escribir 5 pruebas nuevas (`05`, `+5`, `00`, `-4` y `3,5`) para dejar la decisión por escrito.
-
-Además, cada paso de la guía tiene su commit (`Paso N: ...`) y su etiqueta (`paso-1` a `paso-7`).
-
-**Experimento del giro (paso 7):** antes de arreglarlo, al girar la pantalla se creaba una Activity nueva con un modelo nuevo y vacío. Así se perdía el resultado (42) y el estado del cálculo. Ahora se guarda el texto y si ya se había calculado, y al volver se calcula otra vez.
-
-### Explícalo con tus palabras
-
-**1. Diferencia entre `@{...}` y `@={...}`**
-
-- `@{...}` va **en un solo sentido**: el modelo manda y la pantalla se limita a mostrar. Lo uso en el resultado.
-- `@={...}` va **en los dos sentidos**: lo que escribes en el campo llega al modelo, y si el modelo cambia, se actualiza el campo. Lo uso en la edad.
-
-**2. Qué pasa desde que pulsas Calcular hasta que sale «42»**
-
-1. Pulso **Calcular**. El XML tiene enlazado el clic con el controlador.
-2. El controlador llama a `modelo.calcular()`. No hace nada más.
-3. El modelo comprueba que el texto no esté vacío, que sea un número y que esté entre 1 y 30.
-4. Como `6` es correcto, calcula 6 × 7 = 42 y lo guarda.
-5. Avisa de que han cambiado la edad humana y la validación.
-6. La pantalla se entera sola: escribe el texto con el 42, lo hace visible y quita el error del campo.
-
-La Activity no interviene en ningún momento.
-
-**3. Cambiar el factor de 7 a 6**
-
-Cambiaría `FACTOR_CANINO = 7` por `6` y **solo en `EdadCaninaModelo`**. Es el único sitio con esa regla: la vista y el controlador no saben que existe un 7, solo muestran lo que dice el modelo. Las pruebas que esperan 42 darían 36, así que habría que actualizar esos números.
-
-### Calificación
-
-| Criterio | Puntos | Por qué |
-|---|---|---|
-| 1 · DataBinding sin `findViewById` | 1,5 / 1,5 | DataBinding activado, layout con `<layout>`, `DataBindingUtil` y ningún `findViewById` |
-| 2 · Modelo separado y observable | 2,5 / 2,5 | `EdadCaninaModelo` y `Validacion` sin `android.*`, `BaseObservable`, `@Bindable`, avisos solo si hay cambio, setters del resultado privados y el resultado caduca al cambiar el texto |
-| 3 · Vista enlazada | 2 / 2 | `<data>` con variables e imports, `@={}` en la entrada, `@{}` en el resultado, error con `@BindingAdapter` en el paquete `vista`, y la Activity sin `setText` ni `setError` |
-| 4 · Controlador y eventos | 1,5 / 1,5 | Controlador sin vistas, un método por acción, clics enlazados en el XML y Limpiar funciona |
-| 5 · Estado al girar | 1 / 1 | `onSaveInstanceState` guarda lo mínimo con claves constantes y se restaura antes de enlazar |
-| 6 · Pruebas, historial y documentación | 1,5 / 1,5 | 25 pruebas en verde, un commit y una etiqueta por paso, comentarios que explican el porqué y este README |
-| **Total** | **10 / 10** | |
 
 ## ✅ Lista de comprobación
 
